@@ -37,8 +37,8 @@ _start:
 //We have powered on
     cmp w1, #GPIO_BASE
     b.ne 1f
-    mov w9, #1
-    bl blink_status
+    //mov w9, #1
+    //bl blink_status
     bl pcie_init
 1:
 
@@ -69,11 +69,11 @@ _start:
     str w2, [x0]
 
 //We are about to wake the other cores up
-    cmp w1, #GPIO_BASE
-    b.ne 1f
-    mov w9, #2
-    bl blink_status
-1:
+//    cmp w1, #GPIO_BASE
+//    b.ne 1f
+//    mov w9, #2
+//    bl blink_status
+//1:
 
     //4a. Wake up all the other cores
     cmp w1, #GPIO_BASE

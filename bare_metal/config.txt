@@ -2,10 +2,10 @@
 arm_64bit=1
 
 #frequency changes to entire processor
-arm_freq=2400
+arm_freq=1500
 
 #force firmware to initialize RP1 hub (PCIe enumeration + BARs)
-enable_rp1_uart=1
+enable_rp1_uart=0
 
 #firmware doesn't reset the work it did
 pciex4_reset=0
@@ -20,5 +20,5 @@ kernel=kernel_2712.img
 kernel_address=0x200000
 
 #debugging
-enable_uart=1
-uart_2ndstage=1
+enable_uart=0
+uart_2ndstage=0

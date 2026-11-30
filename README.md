@@ -11,9 +11,9 @@ using LEDs and a Saleae usb oscilloscope.
 | Hz | UART | Time to First GPIO | Time from First to All GPIO |
 | --- | --- | --- | ---|
 | 2400 MHz | Yes | 5.892206360s | +11.42us |
-| 1500 MHz | Yes | - | - |
-| 2400 MHz | No | - | - |
-| 1500 MHz | No | - | - |
+| 1500 MHz | Yes | 6.059307120s | +14.26us |
+| 2400 MHz | No  | 5.502483440s | +11.78us |
+| 1500 MHz | No  | 5.655755140s | +14.68us |
 
 ## How to Build
 
