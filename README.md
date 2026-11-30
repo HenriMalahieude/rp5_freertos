@@ -6,6 +6,8 @@ using LEDs and a Saleae usb oscilloscope.
 
 ## Baremetal Timing
 
+![Bare Metal Boot Up](imgs/bare_metal.gif)
+
 | Hz | UART | Time to First GPIO | Time from First to All GPIO |
 | --- | --- | --- | ---|
 | 2400 MHz | Yes | 5.892206360s | +11.42us |
