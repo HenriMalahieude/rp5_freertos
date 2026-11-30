@@ -4,6 +4,15 @@ Just an exploration of bare metal and operating system programming for the Raspb
 I'm doing this to find the amount of time it takes between power-on and first I/O operation
 using LEDs and a Saleae usb oscilloscope.
 
+## Baremetal Timing
+
+| Hz | UART | Time to First GPIO | Time from First to All GPIO |
+| --- | --- | --- | ---|
+| 2400 MHz | Yes | 5.892206360s | +11.42us |
+| 1500 MHz | Yes | - | - |
+| 2400 MHz | No | - | - |
+| 1500 MHz | No | - | - |
+
 ## How to Build
 
 1. `make [bare_metal|free_rtos]`

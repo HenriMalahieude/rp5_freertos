@@ -3,7 +3,7 @@
 // psst, use `rpi-imager` to flash the SD Card with the Pi OS
 
 [all]
-BOOT_UART=0
+BOOT_UART=1
 BOOT_ORDER=0xf1
 NET_INSTALL_AT_POWER_ON=1
 NET_INSTALL_KEYBOARD_WAIT=0

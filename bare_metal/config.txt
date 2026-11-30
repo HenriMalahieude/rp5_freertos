@@ -18,3 +18,7 @@ kernel=kernel_2712.img
 
 #boot addressing
 kernel_address=0x200000
+
+#debugging
+enable_uart=1
+uart_2ndstage=1
