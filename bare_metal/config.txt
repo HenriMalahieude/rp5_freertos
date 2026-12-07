@@ -1,24 +1,35 @@
-#64bit mode
+# 64bit mode
 arm_64bit=1
 
-#frequency changes to entire processor
+# frequency changes to entire processor
 arm_freq=1500
 
-#force firmware to initialize RP1 hub (PCIe enumeration + BARs)
+# force firmware to initialize RP1 hub (PCIe enumeration + BARs)
 enable_rp1_uart=0
 
-#firmware doesn't reset the work it did
+# firmware doesn't reset the work it did
 pciex4_reset=0
 
-#No splash, no time wasted?
+# No splash, no time wasted?
 disable_splash=1
 
-#filename
-kernel=kernel_2712.img
+# so that you don't overwrite the rpi os, change this to kernel_2712.img if you want the linux
+kernel=kernel_barerp5.img
 
-#boot addressing
+# boot addressing
 kernel_address=0x200000
 
-#debugging
+# debugging
 enable_uart=0
 uart_2ndstage=0
+
+# kills firmware HDMI I2C + EDID probe entirely
+max_framebuffers=0
+
+# skips slow I2C camera probe
+camera_auto_detect=0
+display_auto_detect=0
+
+# skips HAT EEPROM probe
+force_eeprom_read=0
+disable_poe_fan=1

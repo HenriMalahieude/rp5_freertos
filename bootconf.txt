@@ -3,9 +3,20 @@
 // psst, use `rpi-imager` to flash the SD Card with the Pi OS
 
 [all]
-BOOT_UART=1
-BOOT_ORDER=0xf1
-NET_INSTALL_AT_POWER_ON=1
-NET_INSTALL_KEYBOARD_WAIT=0
-BOOT_DELAY=0
+BOOT_UART=0                     //adds 0.4-0.5s if enabled
+BOOT_ORDER=0xf1                 //only check sd card
+NET_INSTALL_AT_POWER_ON=0       //no network
+NET_INSTALL_KEYBOARD_WAIT=0     //no network
 MAX_RESTARTS=500
+PSU_MAX_CURRENT=3000            //no usb power negotiation
+DISABLE_HDMI=1                  //no hdmi init
+SD_BOOT_MAX_RETRIES=0
+PARTITION_WALK=0                //no partition exploration
+ENABLE_SELF_UPDATE=0            //no network attempt
+WAIT_FOR_POWER_BUTTON=0         //don't look at power button
+PCIE_PROBE=0
+SDRAM_BANKLOW=1
+SD_QUIRKS=0
+SD_OVERCURRENT_CHECK=1
+REBOOT_ON_FATAL_ERROR=1
+

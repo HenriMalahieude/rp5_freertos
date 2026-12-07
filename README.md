@@ -6,14 +6,24 @@ using LEDs and a Saleae usb oscilloscope.
 
 ## Baremetal Timing
 
-![Bare Metal Boot Up](imgs/bare_metal.gif)
+|PS Negotation| HDMI Init | UART | CPU HZ | Time to First GPIO | Time from First to All GPIO |
+| --- | --- | --- | --- | --- | ---|
+| Yes | Yes | Yes | 2400 MHz | 5.89220636s | +11.42us |
+| Yes | Yes | Yes | 1500 MHz | 6.05930712s | +14.26us |
+| Yes | Yes | No  | 2400 MHz | 5.50248344s | +11.78us |
+| Yes | Yes | No  | 1500 MHz | 5.65575514s | +14.68us |
+| No  | No  | No  | 2400 MHz | 5.43644818s | +09.82us |
+| No  | No  | No  | 1500 MHz | 5.44901964s | +09.52us |
 
-| Hz | UART | Time to First GPIO | Time from First to All GPIO |
-| --- | --- | --- | ---|
-| 2400 MHz | Yes | 5.892206360s | +11.42us |
-| 1500 MHz | Yes | 6.059307120s | +14.26us |
-| 2400 MHz | No  | 5.502483440s | +11.78us |
-| 1500 MHz | No  | 5.655755140s | +14.68us |
+Power Supply negotiation across the USB-C interface, the HDMI initialization, network boot search, and I2C camera probe seems to cost 0.06-0.25s.
+UART initialization seems to cost 0.4-0.6s.
+Reducing the clock rate to 1.5 GHz costs 0.01-0.16s for the boot time.
+
+If I could access the EEPROM Bootloader I could maybe decrease that to 3s total?
+This is according to Claude, though, so take that for what you will.
+
+Gif of the boot up operations, with stat LED blinking (total 10-15s):
+![Bare Metal Boot Up](imgs/bare_metal.gif)
 
 ## How to Build
 
@@ -27,9 +37,7 @@ I may have forgotten some device trees and overlays in my firmware folder.
 ## AI Disclosure
 Some of this code has been written with the help of AI (specifically Claude).
 While I prefer to write the code myself, and even in the worst case scenario copy it line by line from the AI,
-I cannot guarantee that the code in this project is 100% human generated.
-
-Nor can I say that it 100% works, but theoretically everything should be fine. :skull:
+some code is tedious to write (especially the assembly).
 
 ## Nice Links:
 1. [GPIO Pinout and Config Variables](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html)
