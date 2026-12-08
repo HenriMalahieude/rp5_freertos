@@ -63,3 +63,10 @@ vAssertBlink:
     bl  blink_status
     b   vAssertBlink
 .size vAssertBlink, .-vAssertBlink
+
+.global vBlink
+.type vBlink, %function
+vBlink:
+    mov w9, w0
+    b   blink_status        /* tail call; its ret goes to our caller */
+.size vBlink, .-vBlink

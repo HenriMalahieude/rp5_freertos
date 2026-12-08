@@ -4,7 +4,9 @@ bare_metal: _build $(wildcard ./bare_metal/*)
 	rm ./_build/kernel.elf
 
 free_rtos: _build
-	$(error Not Implemented)
+	make -C ./freertos -s BUILD_DIR=../_build
+	cp ./freertos/config.txt ./_build
+	rm ./_build/kernel.elf
 
 _build:
 	mkdir _build -p

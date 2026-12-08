@@ -29,8 +29,8 @@
 /* --- Port: GIC-400 --- */
 #define configINTERRUPT_CONTROLLER_BASE_ADDRESS         0x107FFF9000ULL
 #define configINTERRUPT_CONTROLLER_CPU_INTERFACE_OFFSET 0x1000
-#define configUNIQUE_INTERRUPT_PRIORITIES               32
-#define configMAX_API_CALL_INTERRUPT_PRIORITY           18
+#define configUNIQUE_INTERRUPT_PRIORITIES               16
+#define configMAX_API_CALL_INTERRUPT_PRIORITY           10
 
 /* --- Port: tick source, implemented in irq.c --- */
 #ifndef __ASSEMBLER__
@@ -41,9 +41,13 @@
 #define configCLEAR_TICK_INTERRUPT()    vClearTickInterrupt()
 
 /* --- Keep ON during bring-up --- */
+//#ifndef __ASSEMBLER__
+//    void vAssertBlink( void );
+//#endif
+//#define configASSERT( x )   if( ( x ) == 0 ) { vAssertBlink(); }
 #ifndef __ASSEMBLER__
-    void vAssertBlink( void );
+    void vAssertLine( unsigned long ulLine );
 #endif
-#define configASSERT( x )   if( ( x ) == 0 ) { vAssertBlink(); }
+#define configASSERT( x )   if( ( x ) == 0 ) { vAssertLine( __LINE__ ); }
 
 #endif /* FREERTOS_CONFIG_H */

@@ -12,8 +12,8 @@ using LEDs and a Saleae usb oscilloscope.
 | Yes | Yes | Yes | 1500 MHz | 6.05930712s | +14.26us |
 | Yes | Yes | No  | 2400 MHz | 5.50248344s | +11.78us |
 | Yes | Yes | No  | 1500 MHz | 5.65575514s | +14.68us |
-| No  | No  | No  | 2400 MHz | 5.43644818s | +09.82us |
-| No  | No  | No  | 1500 MHz | 5.44901964s | +09.52us |
+| No  | No  | No  | 2400 MHz | 5.43644818s | +11.82us |
+| No  | No  | No  | 1500 MHz | 5.44901964s | +11.52us |
 
 Power Supply negotiation across the USB-C interface, the HDMI initialization, network boot search, and I2C camera probe seems to cost 0.06-0.25s.
 UART initialization seems to cost 0.4-0.6s.
@@ -24,6 +24,24 @@ This is according to Claude, though, so take that for what you will.
 
 Gif of the boot up operations, with stat LED blinking (total 10-15s):
 ![Bare Metal Boot Up](imgs/bare_metal.gif)
+
+## FreeRTOS Timing
+
+NOTE: I am using the "fastest bare metal configuration" for FreeRTOS. That is, I am not negotiating the power supply current, no HDMI initialization, or Uart boot up. (The last row of Baremetla above)
+
+| Run # | CPU HZ | Time to First GPIO | Time from First to All GPIO |
+| --- | --- | --- | --- |
+| 0   | 2400 MHz | 5.45320352s | +122.06us |
+| 1   | 2400 MHz | 5.46398333s | +122.14us |
+| 2   | 2400 MHz | 5.46538036s | +122.00us |
+| AVG | 2400 MHZ | *5.46085574s* | *+122.07us* |
+| 0   | 1500 MHz | 5.65098504s | +138.94us |
+| 1   | 1500 MHz | 5.64439286s | +138.60us |
+| 2   | 1500 MHz | 5.62127080s | +138.66us |
+| AVG | 1500 MHZ | *5.63888290s* | *+138.73us* |
+
+So, from power on to the beginning of main, there is about 5.47-5.64s of booting time.
+Then the total time it takes to initialize FreeRTOS's scheduler and the first task to fire, there is about 122-139us of time.
 
 ## How to Build
 

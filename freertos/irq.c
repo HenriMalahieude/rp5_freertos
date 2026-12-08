@@ -22,7 +22,7 @@
 
 /* portLOWEST_USABLE_INTERRUPT_PRIORITY << portPRIORITY_SHIFT = 30 << 3.
    FreeRTOS_Tick_Handler asserts the running priority is exactly this. */
-#define TIMER_PRIORITY   0xF0
+#define TIMER_PRIORITY   0xE0
 
 static uint64_t ullTicksPerInterrupt;
 
@@ -34,7 +34,7 @@ void vConfigureTickInterrupt( void )
     GICD_ISENABLER0 = ( 1UL << TIMER_INTID );        /* unmask PPI 30        */
 
     /* --- CPU interface --- */
-    GICC_BPR  = 2;      /* <= portMAX_BINARY_POINT_VALUE; GIC-400 resets to 3 */
+    //GICC_BPR  = 2;      /* <= portMAX_BINARY_POINT_VALUE; GIC-400 resets to 3 */
     GICC_PMR  = 0xFF;   /* accept all priorities; the port narrows this later */
     GICC_CTLR = 1;      /* enable signalling to this core                     */
 
